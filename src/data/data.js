@@ -132,7 +132,7 @@ export const exhibition = ["ex1", "ex2", "ex3", "ex4", "ex5"];
 
 export const plans = [
   { name: "Basic Package", price: 55, dark: false, off: [3, 4] },
-  { name: "Regular Package", price: 60, dark: true, off: [3] },
+  { name: "Regular Package", price: 60, dark: false, off: [3] },
   { name: "Deluxe Package", price: 80, dark: false, off: [] },
 ];
 export const planFeatures = ["Free breakfast", "Free Champagne", "Special Treatment", "24/7 Full Support", "Delicious dinar"];
