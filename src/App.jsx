@@ -21,6 +21,27 @@ function ScrollToTop() {
   return null;
 }
 
+function BackToTopButton() {
+  return (
+    <div className="scrollAtas">
+      <button
+        id="tombolAtas"
+        className="tombol-scroll"
+        type="button"
+        aria-label="Kembali ke atas"
+        onClick={() =>
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth",
+          })
+        }
+      >
+        ▲
+      </button>
+    </div>
+  );
+}
+
 export default function App() {
   const location = useLocation();
 
@@ -45,6 +66,7 @@ export default function App() {
       </main>
       <Footer />
       <ChatWidget />
+      <BackToTopButton />
     </>
   );
 }

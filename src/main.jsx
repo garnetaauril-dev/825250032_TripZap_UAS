@@ -20,6 +20,7 @@ import "./styles/navbar.css";
 import "./styles/home.css";
 import "./styles/hometwo.css";
 import "./styles/pages.css";
+import "./scroll.css"
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
