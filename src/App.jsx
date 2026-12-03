@@ -25,7 +25,6 @@ function BackToTopButton() {
   return (
     <div className="scrollAtas">
       <button
-        id="tombolAtas"
         className="tombol-scroll"
         type="button"
         aria-label="Kembali ke atas"
