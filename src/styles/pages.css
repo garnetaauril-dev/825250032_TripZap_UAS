@@ -1,0 +1,553 @@
+/* =====================================================
+   Halaman turunan: Our Yachts, Popular Destinations,
+   Destinations Details, Blog Grid, Contact.
+   File ini terpisah supaya style Home / Home Two tidak berubah.
+   ===================================================== */
+
+/* ===== Page banner ===== */
+.page-banner {
+  position: relative;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.page-banner-image {
+  position: absolute;
+  inset: 0;
+}
+
+.page-banner-overlay {
+  position: absolute;
+  inset: 0;
+  /* gambar banner dari PDF sudah gelap, jadi overlay dibuat tipis */
+  background: rgba(6, 14, 34, 0.12);
+}
+
+.page-banner-content {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+}
+
+.page-banner-content h1 {
+  color: #fff;
+  font-size: 44px;
+  margin: 0 0 10px;
+}
+
+.page-breadcrumb {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #fff;
+}
+
+.page-breadcrumb a {
+  color: #fff;
+}
+
+.page-breadcrumb a:hover {
+  color: var(--blue);
+}
+
+.page-breadcrumb i {
+  font-size: 9px;
+  color: var(--blue);
+}
+
+/* ===== Our Yachts ===== */
+.yacht-card {
+  background: #fff;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 4px 22px rgba(20, 34, 74, 0.08);
+  height: 100%;
+  transition: all 0.4s;
+}
+
+.yacht-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 34px rgba(20, 34, 74, 0.15);
+}
+
+.yacht-card-image {
+  position: relative;
+  height: 190px;
+}
+
+.yacht-card:hover img {
+  transform: scale(1.08);
+}
+
+.yacht-card-star {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  color: var(--blue);
+  font-size: 15px;
+}
+
+.yacht-card-body {
+  padding: 18px 22px 24px;
+}
+
+.yacht-card-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+.yacht-card-body h4 {
+  font-size: 18px;
+  margin: 12px 0 8px;
+}
+
+.yacht-card-body p {
+  font-size: 12px;
+  color: var(--text);
+  margin-bottom: 22px;
+}
+
+.yacht-card-price {
+  color: var(--blue);
+  font-size: 20px;
+}
+
+/* ===== Popular Destinations (grid asimetris 4 kolom x 3 baris) ===== */
+.popular-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 130px;
+  gap: 14px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.popular-item {
+  min-height: 0;
+}
+
+.popular-card {
+  position: relative;
+  height: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.popular-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6, 14, 34, 0.65), rgba(6, 14, 34, 0) 55%);
+  pointer-events: none;
+}
+
+.popular-card:hover img {
+  transform: scale(1.1);
+}
+
+.popular-card h5 {
+  position: absolute;
+  left: 14px;
+  bottom: 10px;
+  z-index: 2;
+  margin: 0;
+  color: #fff;
+  font-size: 15px;
+}
+
+/* Reveal membungkus kartu, jadi tinggi harus diteruskan ke kartu */
+.popular-item.reveal {
+  height: 100%;
+}
+
+.popular-large {
+  grid-column: 1 / 3;
+  grid-row: 1 / 3;
+}
+
+.popular-tall {
+  grid-column: 3;
+  grid-row: 1 / 3;
+}
+
+.popular-small {
+  grid-column: 4;
+  grid-row: 1;
+}
+
+.popular-side-tall {
+  grid-column: 4;
+  grid-row: 2 / 4;
+}
+
+.popular-bottom-first {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.popular-bottom-second {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.popular-bottom-third {
+  grid-column: 3;
+  grid-row: 3;
+}
+
+/* ===== Destinations Details ===== */
+.detail-card {
+  display: flex;
+  background: #fff;
+  border: 1px solid #e3e9f2;
+  border-radius: 3px;
+  overflow: hidden;
+  transition: all 0.4s;
+}
+
+.detail-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(20, 34, 74, 0.14);
+}
+
+.detail-card-image {
+  width: 42%;
+  min-height: 130px;
+  flex-shrink: 0;
+}
+
+.detail-card:hover img {
+  transform: scale(1.1);
+}
+
+.detail-card-body {
+  flex: 1;
+  padding: 14px 16px;
+}
+
+.detail-card-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text);
+}
+
+.detail-card-meta span {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.detail-card-meta i {
+  color: var(--blue);
+}
+
+.detail-card-body h5 {
+  font-family: var(--body-font);
+  font-size: 15px;
+  font-weight: 700;
+  margin: 8px 0 6px;
+}
+
+.detail-card-body p {
+  font-size: 11px;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.detail-card-body strong {
+  color: var(--blue);
+  font-size: 16px;
+}
+
+/* ===== Blog Grid ===== */
+.blog-grid-card {
+  background: #fff;
+  border: 1px solid #dfe3ea;
+  border-radius: 3px;
+  overflow: hidden;
+  height: 100%;
+  transition: all 0.4s;
+}
+
+.blog-grid-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 30px rgba(20, 34, 74, 0.13);
+}
+
+.blog-grid-card-image {
+  height: 150px;
+}
+
+.blog-grid-card:hover img {
+  transform: scale(1.1);
+}
+
+.blog-grid-card-body {
+  padding: 16px 18px 20px;
+}
+
+.blog-grid-card-body small {
+  display: block;
+  font-size: 10px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.blog-grid-card-body h5 {
+  font-size: 15px;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.blog-grid-card-body a {
+  font-size: 11px;
+  color: #555;
+}
+
+.blog-grid-card-body a:hover {
+  color: var(--blue);
+}
+
+/* Carousel */
+.blog-carousel {
+  position: relative;
+  --card-gap: 24px;
+  padding: 0 28px;
+}
+
+.blog-carousel-window {
+  overflow: hidden;
+  padding: 6px 2px 10px;
+}
+
+.blog-carousel-track {
+  display: flex;
+  gap: var(--card-gap);
+  transition: transform 0.6s ease;
+}
+
+.blog-carousel-slide {
+  flex: 0 0 calc((100% - (var(--cards-per-view) - 1) * var(--card-gap)) / var(--cards-per-view));
+  min-width: 0;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #dfe3ea;
+  background: #fff;
+  color: var(--navy);
+  z-index: 3;
+  box-shadow: 0 4px 12px rgba(20, 34, 74, 0.1);
+}
+
+.carousel-arrow:hover {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+
+.carousel-arrow-left {
+  left: -8px;
+}
+
+.carousel-arrow-right {
+  right: -8px;
+}
+
+/* ===== Contact ===== */
+.contact-form h3 {
+  font-size: 28px;
+  margin-bottom: 22px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  background: #e8f7fd;
+  border: 1px solid #cdeaf7;
+  border-radius: 3px;
+  padding: 11px 14px;
+  font-family: var(--body-font);
+  font-size: 13px;
+  color: var(--navy);
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(14, 165, 234, 0.15);
+}
+
+.contact-form .has-error {
+  border-color: #e11d48;
+  background: #fff5f7;
+}
+
+.form-error {
+  display: block;
+  color: #e11d48;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.contact-submit {
+  width: 100%;
+  background: #d6f0fb;
+  color: var(--blue);
+  border: 1px solid #bfe6f7;
+  border-radius: 3px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.contact-submit:hover:not(:disabled) {
+  background: var(--blue);
+  color: #fff;
+}
+
+.contact-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.form-success {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 3px;
+  background: #e7f8ee;
+  color: #15803d;
+  font-size: 13px;
+  animation: pageIn 0.5s ease both;
+}
+
+.contact-map {
+  position: relative;
+  height: 100%;
+  min-height: 380px;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 4px 22px rgba(20, 34, 74, 0.1);
+}
+
+.contact-map iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.contact-map-card {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  max-width: 260px;
+  background: #fff;
+  border-radius: 3px;
+  padding: 10px 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  font-size: 11px;
+  color: #555;
+}
+
+.contact-map-card strong {
+  display: block;
+  color: var(--navy);
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+
+.contact-map-card span {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.contact-map-card a {
+  color: #1a73e8;
+  font-weight: 600;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 991px) {
+  .popular-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 150px;
+  }
+
+  .popular-large,
+  .popular-tall,
+  .popular-small,
+  .popular-side-tall,
+  .popular-bottom-first,
+  .popular-bottom-second,
+  .popular-bottom-third {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .popular-large {
+    grid-column: 1 / -1;
+    grid-row: span 2;
+  }
+
+  .popular-tall,
+  .popular-side-tall {
+    grid-row: span 2;
+  }
+}
+
+@media (max-width: 767px) {
+  .page-banner {
+    height: 200px;
+  }
+
+  .page-banner-content h1 {
+    font-size: 30px;
+  }
+
+  .detail-card {
+    flex-direction: column;
+  }
+
+  .detail-card-image {
+    width: 100%;
+    height: 170px;
+  }
+
+  .blog-carousel {
+    padding: 0 12px;
+  }
+
+  .carousel-arrow-left {
+    left: -4px;
+  }
+
+  .carousel-arrow-right {
+    right: -4px;
+  }
+}
